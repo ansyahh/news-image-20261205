@@ -46,6 +46,18 @@ function loadPoster(): { data: Buffer; width: number; height: number } {
   if (width > MAX_SIDE || height > MAX_SIDE) {
     reject(`${width}x${height}, over the ${MAX_SIDE}x${MAX_SIDE} cap`);
   }
+  if (width === 0 || height === 0) {
+    reject("zero width or height in IHDR");
+  }
+  // A whole PNG ends with the IEND chunk: 4 zero length bytes, the
+  // four letters IEND, and its 4-byte CRC. A truncated file fails here.
+  const tail = data.subarray(data.length - 12);
+  if (
+    tail.readUInt32BE(0) !== 0 ||
+    tail.toString("ascii", 4, 8) !== "IEND"
+  ) {
+    reject("missing IEND chunk: file looks truncated");
+  }
   return { data, width, height };
 }
 
