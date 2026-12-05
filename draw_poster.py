@@ -218,8 +218,8 @@ def main():
     # ---- Footer ---------------------------------------------------------
     rule(d, 962, width=2)
     f_foot = font(SANS, 13)
-    foot = ("Also: World Soil Day today  ·  Fort Hood execution set for today  ·  "
-            "Norway ousts Nobel Peace chair")
+    foot = ("Also: World Soil Day today  ·  Fort Hood execution today  ·  "
+            "Norway ousts Nobel Peace chair  ·  Iran open to US talks")
     d.text((MARGIN, 972), foot, font=f_foot, fill=MUTED)
     src = "Sources: Wall Street Journal; BBC; Al Jazeera; The Hindu; reports of 5 Dec 2026."
     d.text((MARGIN, 994), src, font=font(SANS, 11), fill=MUTED)
